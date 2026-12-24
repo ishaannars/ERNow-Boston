@@ -1,0 +1,3 @@
+hospital,cms_provider_id,ed_type,latest_op18b,period_end,forecast_op18b,lo80,hi80,peer_median_op18b,vs_peers_min,left_without_seen_pct,national_median_left_without_seen_pct,latest_change_min,change_flag
+Cambridge Hospital (CHA),220011,general,153.0,2025-09-30,153.0,148.055222153805,183.65638977520388,213.0,-60.0,2.0,1.0,-17.0,False
+Everett Hospital (CHA),220011,general,153.0,2025-09-30,153.0,148.055222153805,183.65638977520388,213.0,-60.0,2.0,1.0,-17.0,False

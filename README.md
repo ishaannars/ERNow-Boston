@@ -96,6 +96,8 @@ The range model uses each hospital's latest change and national swings as inputs
 - In Massachusetts, the share of treat-and-release ED visits over four hours rose from **32.95%** (Oct–Dec 2019) to **44.06%** (Jul–Sep 2025) ([CHIA ED databook](https://www.chiamass.gov/wp-content/uploads/cmsr-edd-quarterly-databook-10-01-2019-to-3-31-2026.xlsx), sheet VI-1, preliminary).
 - At **83%** of 2,001 sampled Boston-area locations, a different ER had the lowest estimated drive plus typical visit. The median difference was about **1h 38m** for about **13 minutes** of extra driving.
 
+- **ERs just outside Boston count too.** A coverage check found that from 16 of 56 Boston campuses and neighborhoods, a Cambridge Health Alliance ER in Cambridge or Everett was the likely quickest by estimated drive. Both are now compared, and a test fails the build if any ER with a 5%+ chance of being quickest is missing (`research/coverage_check.py`).
+
 ## The model
 
 Every challenger had to beat Persistence (the last published median) by at least 2% on validation. Features always come from releases before the one being predicted. I also tested 35 blends of the four models ([research report](research/README.md)) and an [expanded search](research/EXPANDED_RESULTS.md) of 321 configurations. Four of those beat 2% on time error, but each made local ER choice worse, so none passed.

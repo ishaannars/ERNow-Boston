@@ -35,6 +35,9 @@ DATA_PATH = Path(__file__).parent / "data" / "boston_er_data.csv"
 HOSPITAL_DATA = DATA_PATH
 NATIONAL_RESULTS = Path(__file__).resolve().parent / "data" / "national_results.json"
 BOSTON_FORECAST = Path(__file__).resolve().parent / "data" / "boston_forecast.csv"
+BORDER_DATA = Path(__file__).resolve().parent / "data" / "border_er_data.csv"
+BORDER_FORECAST = Path(__file__).resolve().parent / "data" / "border_forecast.csv"
+PLACES = Path(__file__).resolve().parent / "data" / "boston_places.csv"
 URGENT_GUARDRAIL = ("For urgent but not life-threatening needs. In an emergency, call 911 or go to "
                     "the nearest emergency department. Never pass a closer ER because of an ERNow estimate.")
 
@@ -46,6 +49,8 @@ def load_national():
         return None, None
     res = json.loads(NATIONAL_RESULTS.read_text())
     fc = pd.read_csv(BOSTON_FORECAST, dtype={"cms_provider_id": str})
+    if BORDER_FORECAST.exists():   # ERs just outside Boston that can be quickest (research/coverage_check.py)
+        fc = pd.concat([fc, pd.read_csv(BORDER_FORECAST, dtype={"cms_provider_id": str})], ignore_index=True)
     fc["cms_provider_id"] = fc["cms_provider_id"].str.zfill(6)
     return res, fc
 
@@ -68,16 +73,18 @@ from ernow_core import calibrate_chance, chance_fastest  # noqa: E402  (core log
 
 EASTERN = ZoneInfo("America/New_York")
 
-FALLBACK_ORIGINS = {
-    "Northeastern University": (42.3398, -71.0892),
-    "Downtown Boston": (42.3555, -71.0605),
-    "Back Bay": (42.3503, -71.0810),
-    "Fenway": (42.3458, -71.0985),
-    "South Boston": (42.3381, -71.0476),
-    "East Boston": (42.3751, -71.0392),
-    "Jamaica Plain": (42.3097, -71.1151),
-    "Charlestown": (42.3782, -71.0602),
-}
+def load_places():
+    """Boston campuses and neighborhoods for the location search (data/boston_places.csv)."""
+    p = pd.read_csv(PLACES)
+    return {r.name: (round(r.latitude, 3), round(r.longitude, 3)) for r in p.sort_values("name").itertuples()}
+
+
+FALLBACK_ORIGINS = load_places()
+
+
+def coarse(lat, lon):
+    """Round to about 100 m before any outside service sees the location."""
+    return round(float(lat), 3), round(float(lon), 3)
 
 URLS = {
     "cdc": "https://data.cdc.gov/resource/f3zz-zga5.json",
@@ -160,6 +167,10 @@ def clean_text(value):
 @st.cache_data(ttl=3600, show_spinner=False)
 def load_fallback_data():
     df = pd.read_csv(DATA_PATH, dtype={"cms_provider_id": str})
+    if BORDER_DATA.exists():
+        df = pd.concat([df, pd.read_csv(BORDER_DATA, dtype={"cms_provider_id": str})], ignore_index=True)
+    if "status" in df:   # closed or temporarily closed ERs never appear
+        df = df[df["status"].fillna("open") == "open"].reset_index(drop=True)
     for col in ["typical_ed_minutes", "legacy_wait_to_provider_min", "recent_ed_visits", "recent_occupancy_pct"]:
         df[col] = pd.to_numeric(df[col], errors="coerce")
     return df
@@ -449,7 +460,7 @@ def build_model(df, origin_lat, origin_lon, now_dt, weather_obs, alerts, ari, ma
     Context does not alter estimates. Missing forecasts or routes stay unavailable.
     """
     national, forecast = load_national()
-    fc_by_id = {} if forecast is None else forecast.set_index("cms_provider_id").to_dict("index")
+    fc_by_id = {} if forecast is None else forecast.drop_duplicates("cms_provider_id").set_index("cms_provider_id").to_dict("index")
     rows = []
     for _, row in df.iterrows():
         route = (routes.get((row["latitude"], row["longitude"])) if routes is not None
@@ -564,16 +575,18 @@ def render_home():
                 if st.button("Change location", key="change_location", use_container_width=True):
                     st.session_state.pop("origin", None)
                     st.session_state.pop("fallback_origin", None)
+                    st.session_state.pop("place_pick", None)
+                    st.session_state.pop("geo_result", None)
                     loading_slot.empty()
                     st.rerun()
-            st.caption("Tap Change location to use your current location again or pick another Boston area. Saved only for this visit.")
+            st.caption("Tap Change location to use your current location or pick another place. Saved only for this visit.")
     else:
         st.subheader("Get your location")
         # ERNow's own button (same style as every other button); location is requested only after it's tapped.
         if st.button("Use my location", key="use_my_location", use_container_width=True, icon=":material/location_on:"):
             st.session_state["geo_try"] = st.session_state.get("geo_try", 0) + 1
             st.session_state.pop("geo_result", None)
-        st.caption("Used once to find nearby ERs. Never stored.")
+        st.caption("Used once to find nearby ERs, rounded to about 100 m. Never stored.")
         location = st.session_state.get("geo_result")
         if st.session_state.get("geo_try") and location is None:
             got = _ernow_geo(key=f"ernow_geo_{st.session_state['geo_try']}", default=None)
@@ -584,25 +597,23 @@ def render_home():
                 location = got
         geo_error = location.get("error") if isinstance(location, dict) else None
         if isinstance(location, dict) and location.get("latitude") is not None and location.get("longitude") is not None:
-            origin_lat, origin_lon = float(location["latitude"]), float(location["longitude"])
+            origin_lat, origin_lon = coarse(location["latitude"], location["longitude"])
             location_label = fetch_location_name(origin_lat, origin_lon)
         else:
             if geo_error == "denied":
                 st.markdown('<div class="geo-note">Your browser didn\'t share your location. This happens if you tapped '
                             '"Don\'t Allow," location is off for your browser, or you\'re browsing privately. You can turn it on in '
-                            'your phone\'s Settings under your browser\'s Location, or just pick your Boston area below.</div>',
+                            'your phone\'s Settings under your browser\'s Location, or search a campus or neighborhood below.</div>',
                             unsafe_allow_html=True)
             elif geo_error in ("timeout", "unavailable", "unsupported"):
-                st.markdown('<div class="geo-note">Your location took too long to come through. Pick your Boston '
-                            'area below to compare ERs now, or try the button again.</div>', unsafe_allow_html=True)
-            with st.expander("Location blocked? Choose a Boston area", expanded=bool(geo_error)):
-                fallback = st.selectbox("Boston area", list(FALLBACK_ORIGINS.keys()))
-                if st.button("Use this area", use_container_width=True):
-                    st.session_state["fallback_origin"] = fallback
-            if st.session_state.get("fallback_origin"):
-                fallback = st.session_state["fallback_origin"]
-                origin_lat, origin_lon = FALLBACK_ORIGINS[fallback]
-                location_label = fallback
+                st.markdown('<div class="geo-note">Your location took too long to come through. Search a campus or '
+                            'neighborhood below, or try the button again.</div>', unsafe_allow_html=True)
+        if origin_lat is None:
+            pick = st.selectbox("Or search a campus or neighborhood", list(FALLBACK_ORIGINS), index=None,
+                                placeholder="Type a school or neighborhood", key="place_pick")
+            if pick:
+                origin_lat, origin_lon = FALLBACK_ORIGINS[pick]
+                location_label = pick
         if origin_lat is not None:
             # Remember it for this visit, so Methodology / Forecast Model and back don't ask again.
             st.session_state["origin"] = (origin_lat, origin_lon, location_label)
@@ -718,9 +729,11 @@ def render_home():
                 diff = (q["route_time_min"] + q["visit_mid"]) - (best["route_time_min"] + best["visit_mid"])
                 note += (f" Quickest in your system ({html.escape(my_system)}): <b>{html.escape(str(q['hospital']))}</b>, "
                          f"about {fmt_minutes(max(diff, 0))} longer in drive + typical visit.")
-        st.markdown(f'<div class="answer-one"><div class="answer-k">{label}</div>'
+        _tot = best["route_time_min"] + best["visit_mid"] if pd.notna(best["route_time_min"]) and pd.notna(best["visit_mid"]) else None
+        _say = f"{label}: {best['hospital']}" + (f", about {fmt_minutes(_tot)} drive plus typical visit" if _tot else "")
+        st.markdown(f'<div class="answer-one" role="region" aria-label="{html.escape(_say, quote=True)}"><div class="answer-k">{label}</div>'
                     f'<div class="answer-v">{html.escape(str(best["hospital"]))}</div>{opt_rows(best)}'
-                    f'<div class="answer-note">{note}</div><div class="er-actions"><a class="er-directions" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&origin={origin_lat},{origin_lon}&destination={quote(str(best["address"]))}&travelmode=driving">Open Directions</a></div></div>', unsafe_allow_html=True)
+                    f'<div class="answer-note">{note}</div><div class="er-actions"><a class="er-directions" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&origin={origin_lat},{origin_lon}&destination={quote(str(best["address"]))}&travelmode=driving" aria-label="Open directions to {html.escape(str(best["hospital"]), quote=True)} (opens a new tab)">Open Directions</a></div></div>', unsafe_allow_html=True)
         st.caption("These are typical hospital times, not a prediction of your own visit, and they don't include mental-health visits or transfers. Emergency or getting worse? "
                    "Go to the nearest appropriate ER or call 911.")
         st.markdown('<div class="note"><strong>Emergency care:</strong> Medicare-participating ERs must screen for an emergency condition '
@@ -729,7 +742,7 @@ def render_home():
                     'Plan exceptions, follow-up care, and ground ambulance billing can differ. '
                     '<a href="https://www.cms.gov/medical-bill-rights">CMS patient rights</a>.</div>', unsafe_allow_html=True)
 
-    st.subheader(f"Compare {len(ranked)} Boston ERs" + (" for this problem" if focus == "specialty" else ""))
+    st.subheader(f"Compare {len(ranked)} ERs" + (" for this problem" if focus == "specialty" else ""))
     sort_opts = ["Closest", "Fastest overall"] + ([f"{my_system} first"] if my_system != "Any" else [])
     if st.session_state.get("er_sort") not in sort_opts:
         st.session_state["er_sort"] = "Fastest overall"
@@ -795,10 +808,11 @@ def render_home():
             f"&destination={quote(str(row['address']))}"
             "&travelmode=driving"
         )
-        cards.append(f"""<div class="er-card{top}">
+        _label = html.escape(f"#{pos} {row['hospital']}" + (f", about {total.lstrip('~')} drive plus typical visit" if total != "—" else ""), quote=True)
+        cards.append(f"""<div class="er-card{top}" role="listitem" aria-label="{_label}">
       <div class="er-tags"><span class="rank-chip">#{pos}</span>{tags}{flag}</div>
       <div class="er-head"><span class="er-title">{html.escape(str(row['hospital']))}</span></div>
-      <div class="er-system">{html.escape(str(sys_map.get(row['hospital'], '')))}</div>
+      <div class="er-system">{html.escape(str(sys_map.get(row['hospital'], '')) + ('' if str(row.get('city', 'Boston')) == 'Boston' else f" · {row['city']}"))}</div>
       <div class="er-wait-label" title="Likely range for this hospital's typical visit, not your individual visit. Latest public data ends {row['visit_period_end']}.">Typical visit {fmt_minutes(row["visit_mid"])} · likely range</div><div class="er-wait">{visit_range}</div>{peer}
       <div class="er-stats">
         <div class="er-stat"><div class="er-stat-k">Drive</div><div class="er-stat-v">{drive} <span>{drive_sub}</span></div>{walk_line}</div>
@@ -806,16 +820,15 @@ def render_home():
         <div class="er-stat"><div class="er-stat-k">Likely quickest</div><div class="er-stat-v">{chance}</div></div>
         <div class="er-stat"><div class="er-stat-k">Left before seen</div><div class="er-stat-v">{lwbs} <span>{lwbs_sub}</span></div></div>
       </div>
-      <div class="er-actions"><a class="er-directions" href="{directions_url}" target="_blank" rel="noopener noreferrer">Open Directions</a>
-        <a class="er-directions" href="{transit_url}" target="_blank" rel="noopener noreferrer">By transit</a></div>
+      <div class="er-actions"><a class="er-directions" href="{directions_url}" target="_blank" rel="noopener noreferrer" aria-label="Open driving directions to {html.escape(str(row['hospital']), quote=True)} (opens a new tab)">Open Directions</a>
+        <a class="er-directions" href="{transit_url}" target="_blank" rel="noopener noreferrer" aria-label="Transit directions to {html.escape(str(row['hospital']), quote=True)} (opens a new tab)">By transit</a></div>
     </div>""")
-    st.markdown('<div class="er-list">' + "".join(cards) + '</div>', unsafe_allow_html=True)
-    st.caption("The 7 general ERs in Boston are compared here (Carney Hospital's ER closed in 2024). "
-               "ERs outside Boston, such as Cambridge's, aren't included yet.")
+    st.markdown('<div class="er-list" role="list" aria-label="ERs ranked by drive plus typical visit">' + "".join(cards) + '</div>', unsafe_allow_html=True)
+    st.caption("Boston's general ERs plus nearby ERs that can be quickest from Boston. Carney Hospital's ER closed in 2024.")
 
     if len(others):
         _, fc_other = load_national()
-        fc_map = {} if fc_other is None else fc_other.set_index("cms_provider_id").to_dict("index")
+        fc_map = {} if fc_other is None else fc_other.drop_duplicates("cms_provider_id").set_index("cms_provider_id").to_dict("index")
         tag_names = {"specialty": "Eye & ENT", "pediatric": "Pediatric ED", "veterans": "Veterans’ ED"}
         st.subheader("Other Boston emergency departments")
         st.caption("Specialist, children’s, and veterans’ ERs are listed separately. Who they serve varies, and ERNow doesn’t decide which care you need." + ("" if focus else " For an eye, ear, nose, or throat emergency, change the type of emergency at the top."))
@@ -843,7 +856,7 @@ def render_home():
         <div class="er-stat"><div class="er-stat-k">Drive</div><div class="er-stat-v">{drive} <span>{dist}</span></div></div>
         <div class="er-stat"><div class="er-stat-k">Address</div><div class="er-stat-v er-address">{html.escape(str(o['address']))}</div></div>
       </div>
-      <div class="er-actions"><a class="er-directions" href="{url}" target="_blank" rel="noopener noreferrer">Open Directions</a></div>
+      <div class="er-actions"><a class="er-directions" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="Open directions to {html.escape(str(o['hospital']), quote=True)} (opens a new tab)">Open Directions</a></div>
     </div>""")
         st.markdown('<div class="er-list er-list-3">' + "".join(ocards) + '</div>', unsafe_allow_html=True)
 
@@ -951,6 +964,7 @@ def render_methodology():
         '<li><strong>It isn’t a live wait time.</strong> No Boston hospital publishes one yet. ERNow shows typical performance.</li>'
         f'<li><strong>The data is {html.escape(lag)} old</strong> when CMS publishes it, so each card shows a range.</li>'
         '<li><strong>Drive times skip live traffic</strong>, parking, and ambulance transport.</li>'
+        '<li><strong>Two Cambridge Health Alliance ERs share one number.</strong> CMS reports one ED time for CHA Cambridge and CHA Everett, so both cards show it.</li>'
         '<li><strong>It doesn’t judge what care you need.</strong> If it might be an emergency, call 911 or go to the nearest ER.</li>'
         '</ul>', unsafe_allow_html=True)
 
@@ -1333,7 +1347,7 @@ if "ernow_view" not in st.session_state:
     st.session_state["ernow_view"] = "ERNow"
 
 st.markdown("""
-<div class="safety-banner"><strong>Possible emergency?</strong> Call 911 or go to the nearest appropriate emergency department. Do not delay care or drive farther because of an ERNow estimate, and do not use this app while driving.</div>
+<div class="safety-banner" role="note"><strong>Possible emergency?</strong> Call <a href="tel:911">911</a> or go to the nearest appropriate emergency department. Do not delay care or drive farther because of an ERNow estimate, and do not use this app while driving.<br><strong>Mental health crisis?</strong> Call or text <a href="tel:988">988</a>.</div>
 """, unsafe_allow_html=True)
 
 st.markdown('<div class="ernow-nav-rule"></div>', unsafe_allow_html=True)

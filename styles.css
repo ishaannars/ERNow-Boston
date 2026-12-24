@@ -599,3 +599,11 @@ iframe[title="ernow_geo"]{height:0 !important;min-height:0 !important;border:0 !
 .er-actions .er-directions + .er-directions{margin-left:0}
 @media(max-width:900px){.how-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.how-steps,.how-stats{grid-template-columns:1fr}}
+
+/* Accessibility pass (Dec 2026): readable small labels, visible keyboard focus, calmer motion. */
+.er-stat-k{font-size:.72rem !important;opacity:1 !important}
+.live-t{font-size:.68rem !important;opacity:1 !important}
+.evidence-source{opacity:1 !important}
+.safety-banner a{text-decoration:underline;font-weight:700}
+.er-directions:focus-visible,.safety-banner a:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.model-dot{animation:none !important}.ernow-loading{animation-duration:2.4s !important}}

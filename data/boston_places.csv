@@ -1,0 +1,57 @@
+name,kind,address,latitude,longitude,in_boston,coordinate_source
+Allston,neighborhood,,42.3539,-71.1337,True,Approximate; refine with scripts/geocode_places.py
+Back Bay,neighborhood,,42.3503,-71.081,True,Approximate; refine with scripts/geocode_places.py
+Bay Village,neighborhood,,42.3486,-71.0681,True,Approximate; refine with scripts/geocode_places.py
+Beacon Hill,neighborhood,,42.3588,-71.0707,True,Approximate; refine with scripts/geocode_places.py
+Brighton,neighborhood,,42.3464,-71.1627,True,Approximate; refine with scripts/geocode_places.py
+Charlestown,neighborhood,,42.3782,-71.0602,True,Approximate; refine with scripts/geocode_places.py
+Chinatown,neighborhood,,42.3501,-71.0624,True,Approximate; refine with scripts/geocode_places.py
+Dorchester,neighborhood,,42.3016,-71.0676,True,Approximate; refine with scripts/geocode_places.py
+Downtown,neighborhood,,42.3555,-71.0605,True,Approximate; refine with scripts/geocode_places.py
+East Boston,neighborhood,,42.3751,-71.0392,True,Approximate; refine with scripts/geocode_places.py
+Fenway,neighborhood,,42.3458,-71.0985,True,Approximate; refine with scripts/geocode_places.py
+Hyde Park,neighborhood,,42.2565,-71.1241,True,Approximate; refine with scripts/geocode_places.py
+Jamaica Plain,neighborhood,,42.3097,-71.1151,True,Approximate; refine with scripts/geocode_places.py
+Longwood,neighborhood,,42.3376,-71.1048,True,Approximate; refine with scripts/geocode_places.py
+Mattapan,neighborhood,,42.2723,-71.0855,True,Approximate; refine with scripts/geocode_places.py
+Mission Hill,neighborhood,,42.3296,-71.1062,True,Approximate; refine with scripts/geocode_places.py
+North End,neighborhood,,42.3647,-71.0542,True,Approximate; refine with scripts/geocode_places.py
+Roslindale,neighborhood,,42.2832,-71.127,True,Approximate; refine with scripts/geocode_places.py
+Roxbury,neighborhood,,42.3152,-71.0914,True,Approximate; refine with scripts/geocode_places.py
+Seaport,neighborhood,,42.3486,-71.0424,True,Approximate; refine with scripts/geocode_places.py
+South Boston,neighborhood,,42.3381,-71.0476,True,Approximate; refine with scripts/geocode_places.py
+South End,neighborhood,,42.3388,-71.0765,True,Approximate; refine with scripts/geocode_places.py
+West End,neighborhood,,42.3636,-71.0646,True,Approximate; refine with scripts/geocode_places.py
+West Roxbury,neighborhood,,42.2798,-71.1627,True,Approximate; refine with scripts/geocode_places.py
+Berklee College of Music,campus,"1140 Boylston St, Boston, MA 02215",42.346287,-71.093442,True,"Census Public_AR_Current, checked 2026-12-24"
+Boston Architectural College,campus,"320 Newbury St, Boston, MA 02115",42.348695,-71.085698,True,"Census Public_AR_Current, checked 2026-12-24"
+"Boston College, Brighton Campus",campus,"2101 Commonwealth Ave, Brighton, MA 02135",42.342,-71.1565,True,Approximate; refine with scripts/geocode_places.py
+Boston Conservatory at Berklee,campus,"8 The Fenway, Boston, MA 02215",42.345595,-71.090558,True,"Census Public_AR_Current, checked 2026-12-24"
+"Boston University, Charles River Campus",campus,"1 Silber Way, Boston, MA 02215",42.349404,-71.100465,True,"Census Public_AR_Current, checked 2026-12-24"
+"Boston University, Fenway Campus",campus,"200 Riverway, Boston, MA 02215",42.343297,-71.104909,True,"Census Public_AR_Current, checked 2026-12-24"
+"Boston University, Medical Campus",campus,"72 E Concord St, Boston, MA 02118",42.336449,-71.073107,True,"Census Public_AR_Current, checked 2026-12-24"
+Bunker Hill Community College,campus,"250 New Rutherford Ave, Boston, MA 02129",42.379002,-71.070932,True,"Census Public_AR_Current, checked 2026-12-24"
+Emerson College,campus,"120 Boylston St, Boston, MA 02116",42.352379,-71.06568,True,"Census Public_AR_Current, checked 2026-12-24"
+Emmanuel College,campus,"400 The Fenway, Boston, MA 02115",42.3412,-71.1027,True,Approximate; refine with scripts/geocode_places.py
+Fisher College,campus,"118 Beacon St, Boston, MA 02116",42.355092,-71.074049,True,"Census Public_AR_Current, checked 2026-12-24"
+"Harvard, Allston (HBS and SEAS)",campus,"150 Western Ave, Boston, MA 02134",42.36339,-71.126646,True,"Census Public_AR_Current, checked 2026-12-24"
+"Harvard, Longwood (Medical, Dental, Public Health)",campus,"25 Shattuck St, Boston, MA 02115",42.33574,-71.104922,True,"Census Public_AR_Current, checked 2026-12-24"
+Massachusetts College of Art and Design,campus,"621 Huntington Ave, Boston, MA 02115",42.336019,-71.100277,True,"Census Public_AR_Current, checked 2026-12-24"
+MCPHS University,campus,"179 Longwood Ave, Boston, MA 02115",42.335804,-71.099959,True,"Census Public_AR_Current, checked 2026-12-24"
+MGH Institute of Health Professions,campus,"36 1st Ave, Boston, MA 02129",42.374988,-71.054208,True,"Census Public_AR_Current, checked 2026-12-24"
+New England College of Optometry,campus,"424 Beacon St, Boston, MA 02115",42.351708,-71.086544,True,"Census Public_AR_Current, checked 2026-12-24"
+New England Conservatory,campus,"290 Huntington Ave, Boston, MA 02115",42.341252,-71.086536,True,"Census Public_AR_Current, checked 2026-12-24"
+New England Law | Boston,campus,"154 Stuart St, Boston, MA 02116",42.35089,-71.066917,True,"Census Public_AR_Current, checked 2026-12-24"
+Northeastern University,campus,"360 Huntington Ave, Boston, MA 02115",42.339852,-71.089722,True,"Census Public_AR_Current, checked 2026-12-24"
+Roxbury Community College,campus,"1234 Columbus Ave, Boston, MA 02120",42.329617,-71.096026,True,"Census Public_AR_Current, checked 2026-12-24"
+Simmons University,campus,"300 The Fenway, Boston, MA 02115",42.339083,-71.099096,True,"Census Public_AR_Current, checked 2026-12-24"
+Suffolk University,campus,"73 Tremont St, Boston, MA 02108",42.357613,-71.060922,True,"Census Public_AR_Current, checked 2026-12-24"
+"Tufts, Boston Health Sciences Campus",campus,"145 Harrison Ave, Boston, MA 02111",42.350092,-71.061817,True,"Census Public_AR_Current, checked 2026-12-24"
+"Tufts, SMFA",campus,"230 The Fenway, Boston, MA 02115",42.338757,-71.097205,True,"Census Public_AR_Current, checked 2026-12-24"
+UMass Boston,campus,"100 Morrissey Blvd, Boston, MA 02125",42.3134,-71.0381,True,Approximate; refine with scripts/geocode_places.py
+Urban College of Boston,campus,"2 Boylston St, Boston, MA 02116",42.352332,-71.062637,True,"Census Public_AR_Current, checked 2026-12-24"
+Wentworth Institute of Technology,campus,"550 Huntington Ave, Boston, MA 02115",42.33724,-71.0964,True,"Census Public_AR_Current, checked 2026-12-24"
+"Boston College, Chestnut Hill",campus,"140 Commonwealth Ave, Chestnut Hill, MA 02467",42.338351,-71.170685,False,"Census Public_AR_Current, checked 2026-12-24"
+"Harvard, Cambridge (Harvard Yard)",campus,"1350 Massachusetts Ave, Cambridge, MA 02138",42.373182,-71.118337,False,"Census Public_AR_Current, checked 2026-12-24"
+Lesley University,campus,"29 Everett St, Cambridge, MA 02138",42.379918,-71.117353,False,"Census Public_AR_Current, checked 2026-12-24"
+MIT,campus,"77 Massachusetts Ave, Cambridge, MA 02139",42.358958,-71.093453,False,"Census Public_AR_Current, checked 2026-12-24"

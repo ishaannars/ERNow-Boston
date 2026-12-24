@@ -1,0 +1,343 @@
+{
+  "rule": "Every ER with a 5%+ chance of being quickest from an offered place is included",
+  "places": 56,
+  "places_failing": 0,
+  "rows": [
+    {
+      "place": "Allston",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Back Bay",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Bay Village",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Beacon Hill",
+      "quickest": "Cambridge Hospital (CHA)",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Brighton",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Charlestown",
+      "quickest": "Cambridge Hospital (CHA)",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Chinatown",
+      "quickest": "Cambridge Hospital (CHA)",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Dorchester",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Downtown",
+      "quickest": "Cambridge Hospital (CHA)",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "East Boston",
+      "quickest": "Everett Hospital (CHA)",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Fenway",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Hyde Park",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Jamaica Plain",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Longwood",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Mattapan",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Mission Hill",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "North End",
+      "quickest": "Cambridge Hospital (CHA)",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Roslindale",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Roxbury",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Seaport",
+      "quickest": "Cambridge Hospital (CHA)",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "South Boston",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "South End",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "West End",
+      "quickest": "Cambridge Hospital (CHA)",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "West Roxbury",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Berklee College of Music",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Boston Architectural College",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Boston College, Brighton Campus",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Boston Conservatory at Berklee",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Boston University, Charles River Campus",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Boston University, Fenway Campus",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Boston University, Medical Campus",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Bunker Hill Community College",
+      "quickest": "Cambridge Hospital (CHA)",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Emerson College",
+      "quickest": "Cambridge Hospital (CHA)",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Emmanuel College",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Fisher College",
+      "quickest": "Cambridge Hospital (CHA)",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Harvard, Allston (HBS and SEAS)",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Harvard, Longwood (Medical, Dental, Public Health)",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Massachusetts College of Art and Design",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "MCPHS University",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "MGH Institute of Health Professions",
+      "quickest": "Everett Hospital (CHA)",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "New England College of Optometry",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "New England Conservatory",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "New England Law | Boston",
+      "quickest": "Cambridge Hospital (CHA)",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Northeastern University",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Roxbury Community College",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Simmons University",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Suffolk University",
+      "quickest": "Cambridge Hospital (CHA)",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Tufts, Boston Health Sciences Campus",
+      "quickest": "Cambridge Hospital (CHA)",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Tufts, SMFA",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "UMass Boston",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Urban College of Boston",
+      "quickest": "Cambridge Hospital (CHA)",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Wentworth Institute of Technology",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Boston College, Chestnut Hill",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Harvard, Cambridge (Harvard Yard)",
+      "quickest": "Boston Medical Center\u2013Brighton",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "Lesley University",
+      "quickest": "Cambridge Hospital (CHA)",
+      "quickest_included": true,
+      "missing": {}
+    },
+    {
+      "place": "MIT",
+      "quickest": "Cambridge Hospital (CHA)",
+      "quickest_included": true,
+      "missing": {}
+    }
+  ]
+}

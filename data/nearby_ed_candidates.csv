@@ -1,0 +1,10 @@
+hospital,city,address,latitude,longitude,cms_provider_id,health_system,coordinate_source
+Mount Auburn Hospital,Cambridge,"330 Mount Auburn St, Cambridge, MA 02138",42.374803,-71.13314,220002,Beth Israel Lahey Health,"Census Public_AR_Current, checked 2026-12-24"
+Cambridge Hospital (CHA),Cambridge,"1493 Cambridge St, Cambridge, MA 02139",42.374133,-71.103486,220011,Cambridge Health Alliance,"Census Public_AR_Current, checked 2026-12-24"
+Everett Hospital (CHA),Everett,"62 Lawrence St, Everett, MA 02149",42.408383,-71.039198,220011,Cambridge Health Alliance,"Census Public_AR_Current, checked 2026-12-24"
+Beth Israel Deaconess Hospital–Milton,Milton,"199 Reedsdale Rd, Milton, MA 02186",42.252577,-71.075536,220108,Beth Israel Lahey Health,"Census Public_AR_Current, checked 2026-12-24"
+Beth Israel Deaconess Hospital–Needham,Needham,"148 Chestnut St, Needham, MA 02492",42.277506,-71.237303,220083,Beth Israel Lahey Health,"Census Public_AR_Current, checked 2026-12-24"
+Newton-Wellesley Hospital,Newton,"2014 Washington St, Newton, MA 02462",42.330667,-71.247921,220101,Mass General Brigham,"Census Public_AR_Current, checked 2026-12-24"
+MelroseWakefield Hospital,Melrose,"585 Lebanon St, Melrose, MA 02176",42.460255,-71.061898,220070,Tufts Medicine,"Census Public_AR_Current, checked 2026-12-24"
+Winchester Hospital,Winchester,"41 Highland Ave, Winchester, MA 01890",42.465472,-71.121513,220105,Beth Israel Lahey Health,"Census Public_AR_Current, checked 2026-12-24"
+South Shore Hospital,South Weymouth,"55 Fogg Rd, South Weymouth, MA 02190",42.174796,-70.954561,220100,South Shore Health,"Census Public_AR_Current, checked 2026-12-24"
