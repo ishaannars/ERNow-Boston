@@ -12,6 +12,7 @@ python research/national_impact.py
 python research/regime_switch_test.py
 python research/equity_audit.py
 python research/write_extra_tests.py
+python research/score_dated_forecast.py
 python scripts/verify_claims.py
 pytest -q
 git add -A
